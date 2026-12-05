@@ -1,0 +1,6 @@
+body { font-family: Arial, sans-serif; text-align: center; }
+.slots-grid { display: grid; grid-template-columns: repeat(5, 120px); gap: 15px; justify-content: center; }
+.slot { padding: 20px; border-radius: 10px; color: #fff; font-weight: bold; position: relative; }
+.hall-on { color: blue; animation: blink 1s infinite; position: absolute; bottom: 5px; right: 5px; }
+.hall-off { color: grey; position: absolute; bottom: 5px; right: 5px; }
+@keyframes blink { 0%, 50%, 100% {opacity:1;} 25%,75% {opacity:0;} }

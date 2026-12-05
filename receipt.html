@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Receipt</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 20px; }
+    .card { border: 2px solid #333; border-radius: 10px; padding: 20px; margin-top: 20px; display: inline-block; }
+  </style>
+</head>
+<body>
+  <h1>Booking Receipt</h1>
+  <div id="clock"></div>
+  <div class="card">
+    <h2 id="slot"></h2>
+    <p><strong>Name:</strong> <span id="name"></span></p>
+    <p><strong>Mobile:</strong> <span id="mobile"></span></p>
+    <p><strong>Vehicle:</strong> <span id="vehicle"></span></p>
+    <p><strong>RFID:</strong> <span id="rfid"></span></p>
+    <p><strong>Date:</strong> <span id="date"></span></p>
+    <p><strong>Time:</strong> <span id="time"></span></p>
+  </div>
+  <br><button onclick="window.location.href='index.html'">Make Another Booking</button>
+
+  <script>
+    const info = JSON.parse(localStorage.getItem("bookingInfo"));
+    const slot = localStorage.getItem("slot");
+    document.getElementById("slot").textContent = "Slot: " + slot.toUpperCase();
+    document.getElementById("name").textContent = info.name;
+    document.getElementById("mobile").textContent = info.mobile;
+    document.getElementById("vehicle").textContent = info.vehicle;
+    document.getElementById("rfid").textContent = info.rfid;
+    document.getElementById("date").textContent = info.date;
+    document.getElementById("time").textContent = info.time;
+    setInterval(() => document.getElementById("clock").textContent = new Date().toLocaleString(), 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Details</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 20px; }
+    input, button { display: block; margin: 10px auto; padding: 10px; width: 80%; max-width: 300px; }
+  </style>
+</head>
+<body>
+  <h1>Enter Your Details</h1>
+  <input id="name" placeholder="Name">
+  <input id="mobile" placeholder="Mobile Number">
+  <input id="vehicle" placeholder="Vehicle Number">
+  <input id="rfid" placeholder="RFID Number">
+
+  <button onclick="completeBooking()">Complete Booking</button>
+  <button onclick="window.location.href='booking.html'">Back</button>
+
+  <script src="firebase.js"></script>
+  <script>
+    function completeBooking() {
+      const name = document.getElementById("name").value;
+      const mobile = document.getElementById("mobile").value;
+      const vehicle = document.getElementById("vehicle").value;
+      const rfid = document.getElementById("rfid").value;
+      const slot = localStorage.getItem("slot");
+      const date = localStorage.getItem("date");
+      const time = localStorage.getItem("time");
+
+      if (!name || !mobile || !vehicle || !rfid) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      const booking = { name, mobile, vehicle, rfid, date, time, status: "reserved" };
+
+      db.ref("bookings").push(booking);
+      db.ref("slots/" + slot).update({ status: "reserved" });
+
+      localStorage.setItem("bookingInfo", JSON.stringify(booking));
+      localStorage.setItem("slot", slot);
+      window.location.href = "receipt.html";
+    }
+  </script>
+</body>
+</html>

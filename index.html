@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Parking System</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 20px; }
+    .slot {
+      border: 2px solid #333; border-radius: 10px;
+      width: 100px; height: 100px; display: inline-block;
+      margin: 10px; line-height: 100px; cursor: pointer; font-weight: bold;
+    }
+    .available { background-color: #b2f7b2; }
+    .reserved { background-color: #f7e79b; }
+    .occupied { background-color: #f7b2b2; }
+  </style>
+</head>
+<body>
+  <h1>Smart Parking System</h1>
+  <h3>Rate: RM 2 per hour</h3>
+  <div id="clock"></div>
+  <div id="slots"></div>
+  <br>
+  <button onclick="window.location.href='booking.html'">Book a Slot</button>
+
+  <script src="firebase.js"></script>
+  <script>
+    const slotContainer = document.getElementById('slots');
+
+    function loadSlots() {
+      db.ref("slots").on("value", snapshot => {
+        const data = snapshot.val();
+        slotContainer.innerHTML = "";
+        for (let key in data) {
+          const slot = document.createElement("div");
+          slot.className = `slot ${data[key].status}`;
+          slot.textContent = key.toUpperCase();
+          slotContainer.appendChild(slot);
+        }
+      });
+    }
+
+    setInterval(() => {
+      document.getElementById("clock").textContent = new Date().toLocaleString();
+    }, 1000);
+
+    loadSlots();
+  </script>
+</body>
+</html>
